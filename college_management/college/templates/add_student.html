@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Add Student | {{ college.college_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/student.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="student-page-header">
+    <div>
+        <h1>Add New Student</h1>
+        <p>Register a student under <strong>{{ college.college_name }}</strong> ({{ college.college_code }}).</p>
+    </div>
+    <a href="{% url 'view_students' %}" class="btn btn-outline">&larr; Back to Students</a>
+</div>
+
+<div class="card form-card">
+    <form method="post" action="{% url 'add_student' %}" class="standard-form" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="{{ form.student_name.id_for_label }}">{{ form.student_name.label }} *</label>
+                {{ form.student_name }}
+                {% if form.student_name.errors %}
+                    <span class="field-error">{{ form.student_name.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.roll_number.id_for_label }}">{{ form.roll_number.label }} *</label>
+                {{ form.roll_number }}
+                {% if form.roll_number.errors %}
+                    <span class="field-error">{{ form.roll_number.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">{{ form.email.label }} *</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <span class="field-error">{{ form.email.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.mobile_number.id_for_label }}">{{ form.mobile_number.label }} *</label>
+                {{ form.mobile_number }}
+                {% if form.mobile_number.errors %}
+                    <span class="field-error">{{ form.mobile_number.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.course.id_for_label }}">{{ form.course.label }} *</label>
+                {{ form.course }}
+                {% if form.course.errors %}
+                    <span class="field-error">{{ form.course.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.semester.id_for_label }}">{{ form.semester.label }} *</label>
+                {{ form.semester }}
+                {% if form.semester.errors %}
+                    <span class="field-error">{{ form.semester.errors.0 }}</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Student</button>
+            <a href="{% url 'dashboard' %}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

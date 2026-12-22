@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Students | {{ college.college_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/student.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="student-page-header">
+    <div>
+        <h1>Student Directory</h1>
+        <p>
+            {{ college.college_name }} ({{ college.college_code }}) &middot;
+            Showing <strong>{{ total_count }}</strong> student{{ total_count|pluralize }}
+        </p>
+    </div>
+    <div class="header-actions">
+        <a href="{% url 'dashboard' %}" class="btn btn-outline">Dashboard</a>
+        <a href="{% url 'add_student' %}" class="btn btn-primary">+ Add Student</a>
+    </div>
+</div>
+
+<div class="card toolbar-card">
+    <form method="get" action="{% url 'view_students' %}" class="search-form">
+        <input
+            type="text"
+            name="q"
+            value="{{ search_query }}"
+            placeholder="Search by student name or roll number..."
+            aria-label="Search students by name or roll number"
+        >
+        <button type="submit" class="btn btn-primary">Search</button>
+        {% if search_query %}
+            <a href="{% url 'view_students' %}" class="btn btn-outline">Clear</a>
+        {% endif %}
+    </form>
+</div>
+
+<div class="card table-card">
+    {% if students %}
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student Name</th>
+                        <th>Roll Number</th>
+                        <th>Email</th>
+                        <th>Mobile Number</th>
+                        <th>Course</th>
+                        <th>Semester</th>
+                        <th class="actions-col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td><strong>{{ student.student_name }}</strong></td>
+                            <td>{{ student.roll_number }}</td>
+                            <td>{{ student.email }}</td>
+                            <td>{{ student.mobile_number }}</td>
+                            <td>{{ student.course }}</td>
+                            <td>Semester {{ student.semester }}</td>
+                            <td class="actions-cell">
+                                <a href="{% url 'update_student' student.id %}" class="btn btn-small btn-edit">Edit</a>
+                                <a href="{% url 'delete_student' student.id %}" class="btn btn-small btn-delete">Delete</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            {% if search_query %}
+                <h3>No matching students found</h3>
+                <p>No students matched "<strong>{{ search_query }}</strong>". Try another name or roll number.</p>
+                <a href="{% url 'view_students' %}" class="btn btn-outline">Show All Students</a>
+            {% else %}
+                <h3>No students registered yet</h3>
+                <p>Start building your college directory by adding your first student record.</p>
+                <a href="{% url 'add_student' %}" class="btn btn-primary">+ Add Student</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,156 @@
+/* Student CRUD pages styles (Add, View, Update, Delete) */
+.student-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+}
+
+.student-page-header h1 {
+    margin: 0 0 0.25rem;
+    color: var(--navy-dark);
+    font-size: 1.65rem;
+}
+
+.student-page-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.form-card {
+    max-width: 760px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding-top: 0.35rem;
+}
+
+/* Search toolbar */
+.toolbar-card {
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.15rem;
+}
+
+.search-form {
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid #bcccdc;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.search-form input[type="text"]:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.14);
+}
+
+/* Table card */
+.table-card {
+    padding: 0.5rem 0;
+}
+
+.table-card .data-table th:first-child,
+.table-card .data-table td:first-child {
+    padding-left: 1.15rem;
+}
+
+.table-card .data-table th:last-child,
+.table-card .data-table td:last-child {
+    padding-right: 1.15rem;
+}
+
+.actions-col {
+    white-space: nowrap;
+}
+
+.actions-cell {
+    display: flex;
+    gap: 0.45rem;
+    white-space: nowrap;
+}
+
+.btn-edit {
+    background-color: #e8eef6;
+    color: var(--navy);
+    border-color: #c3d2e6;
+}
+
+.btn-edit:hover {
+    background-color: var(--navy);
+    color: #ffffff;
+}
+
+.btn-delete {
+    background-color: #fce8e6;
+    color: #b3261e;
+    border-color: #f5c2c0;
+}
+
+.btn-delete:hover {
+    background-color: #b3261e;
+    color: #ffffff;
+}
+
+/* Delete confirmation page */
+.delete-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 1.5rem 0;
+}
+
+.delete-card {
+    max-width: 520px;
+    width: 100%;
+    border-top: 4px solid #b3261e;
+}
+
+.delete-card h1 {
+    margin: 0 0 0.55rem;
+    color: #b3261e;
+    font-size: 1.45rem;
+}
+
+.delete-warning {
+    margin: 0 0 1rem;
+    color: var(--text-muted);
+}
+
+.delete-details {
+    background-color: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.delete-details p {
+    margin: 0.3rem 0;
+}
+
+.delete-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}

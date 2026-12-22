@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Delete Student | {{ college.college_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/student.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="delete-wrapper">
+    <div class="card delete-card">
+        <h1>Confirm Student Deletion</h1>
+        <p class="delete-warning">
+            Are you sure you want to permanently delete this student record? This action cannot be undone.
+        </p>
+
+        <div class="delete-details">
+            <p><strong>Student Name:</strong> {{ student.student_name }}</p>
+            <p><strong>Roll Number:</strong> {{ student.roll_number }}</p>
+            <p><strong>Course:</strong> {{ student.course }} (Semester {{ student.semester }})</p>
+            <p><strong>College:</strong> {{ college.college_name }}</p>
+        </div>
+
+        <form method="post" action="{% url 'delete_student' student.id %}" class="delete-actions">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, Delete Student</button>
+            <a href="{% url 'view_students' %}" class="btn btn-outline">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

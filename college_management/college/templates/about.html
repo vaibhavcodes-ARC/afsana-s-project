@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About | College Student Management System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>About This Project</h1>
+    <p>An easy-to-understand Django web application designed for academic student record management.</p>
+</section>
+
+<div class="about-grid">
+    <article class="card about-card">
+        <h2>Project Objective</h2>
+        <p>
+            The College Student Management System allows multiple colleges to register independently
+            and maintain their student databases through a single, clean web portal.
+            All operations run on real relational database tables using Django ORM and SQLite3.
+        </p>
+    </article>
+
+    <article class="card about-card">
+        <h2>Database Relationships</h2>
+        <ul class="clean-list">
+            <li><strong>User &harr; College (One-to-One):</strong> Each login account belongs to one college profile.</li>
+            <li><strong>College &rarr; Student (One-to-Many):</strong> One college manages many students, while each student belongs to exactly one college.</li>
+            <li><strong>Roll Number Uniqueness:</strong> Roll numbers are unique within a college, but different colleges may reuse the same roll number.</li>
+        </ul>
+    </article>
+
+    <article class="card about-card">
+        <h2>Technology Stack</h2>
+        <ul class="clean-list">
+            <li>Python 3 &amp; Django 5.2 LTS</li>
+            <li>SQLite3 relational database</li>
+            <li>Server-rendered HTML5 templates (MVT pattern)</li>
+            <li>Local CSS3 stylesheets (no external CDNs)</li>
+            <li>Django built-in Authentication, Forms &amp; CSRF protection</li>
+        </ul>
+    </article>
+
+    <article class="card about-card">
+        <h2>Security Highlights</h2>
+        <ul class="clean-list">
+            <li>Password hashing via Django's built-in password validators</li>
+            <li>Session-based authentication with <code>@login_required</code></li>
+            <li>POST-only logout and delete confirmation</li>
+            <li>College-scoped queries on every read, edit, and delete view</li>
+        </ul>
+    </article>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+/* About page styles */
+.page-header {
+    margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+    margin: 0 0 0.35rem;
+    color: var(--navy-dark);
+}
+
+.page-header p {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.about-card h2 {
+    margin: 0 0 0.7rem;
+    font-size: 1.15rem;
+    color: var(--navy);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.45rem;
+}
+
+.about-card p {
+    margin: 0;
+    color: var(--text-main);
+}
+
+.clean-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.clean-list code {
+    background-color: #f0f4f8;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.88em;
+}
+
+@media (max-width: 720px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}

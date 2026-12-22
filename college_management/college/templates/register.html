@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}College Registration | College Student Management System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper register-wrapper">
+    <div class="card auth-card">
+        <div class="auth-header">
+            <h1>Register Your College</h1>
+            <p>Create an account to start managing your college's student records.</p>
+        </div>
+
+        <form method="post" action="{% url 'register' %}" class="standard-form" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <fieldset class="form-section">
+                <legend>College Details</legend>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="{{ form.college_name.id_for_label }}">{{ form.college_name.label }} *</label>
+                        {{ form.college_name }}
+                        {% if form.college_name.errors %}
+                            <span class="field-error">{{ form.college_name.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.college_code.id_for_label }}">{{ form.college_code.label }} *</label>
+                        {{ form.college_code }}
+                        {% if form.college_code.errors %}
+                            <span class="field-error">{{ form.college_code.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.email.id_for_label }}">{{ form.email.label }} *</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                            <span class="field-error">{{ form.email.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.contact_number.id_for_label }}">{{ form.contact_number.label }} *</label>
+                        {{ form.contact_number }}
+                        {% if form.contact_number.errors %}
+                            <span class="field-error">{{ form.contact_number.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="{{ form.address.id_for_label }}">{{ form.address.label }} *</label>
+                        {{ form.address }}
+                        {% if form.address.errors %}
+                            <span class="field-error">{{ form.address.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+                <legend>Account Credentials</legend>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="{{ form.username.id_for_label }}">{{ form.username.label }} *</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                            <span class="field-error">{{ form.username.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.password.id_for_label }}">{{ form.password.label }} *</label>
+                        {{ form.password }}
+                        {% if form.password.errors %}
+                            {% for err in form.password.errors %}
+                                <span class="field-error">{{ err }}</span>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.confirm_password.id_for_label }}">{{ form.confirm_password.label }} *</label>
+                        {{ form.confirm_password }}
+                        {% if form.confirm_password.errors %}
+                            <span class="field-error">{{ form.confirm_password.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary btn-block">Register College</button>
+        </form>
+
+        <p class="auth-switch">
+            Already registered? <a href="{% url 'login' %}">Log in here</a>.
+        </p>
+    </div>
+</div>
+{% endblock %}
